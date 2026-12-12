@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 16 | Định luật III Newton</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#050b16;--panel:#0c192b;--panel2:#10243c;--blue:#168cff;--cyan:#51d9ff;--white:#f4f8ff;--muted:#a5b7cc;--line:#254362;--green:#50e0ad;--red:#ff7187}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#1a3b5b30 1px,transparent 1px),linear-gradient(90deg,#1a3b5b30 1px,transparent 1px);background-size:40px 40px}
+.deck{position:relative;width:min(1120px,94vw);height:min(720px,92vh);margin:4vh auto;background:linear-gradient(145deg,#081526,#050d19);border:1px solid #285078;border-radius:16px;box-shadow:0 0 65px #087bff20;overflow:hidden}
+.deck:after{content:"";position:absolute;inset:10px;border:1px solid #1b3a5b;border-radius:10px;pointer-events:none}
+.top{position:absolute;z-index:5;top:24px;left:5%;right:5%;display:flex;justify-content:space-between;color:var(--cyan);font:600 11px 'Space Grotesk';letter-spacing:2px}
+.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:8px;box-shadow:0 0 9px var(--green)}
+.slide{display:none;height:100%;padding:86px 8% 100px;overflow:auto;position:relative;animation:in .3s ease}
+.slide.active{display:flex;flex-direction:column;justify-content:center}
+@keyframes in{from{opacity:.3;transform:translateY(10px)}to{opacity:1;transform:none}}
+.kicker{font-size:11px;letter-spacing:3px;color:var(--cyan);font-weight:700;margin-bottom:16px}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif}h1{font-size:clamp(43px,7vw,82px);line-height:1.04;margin:0}h2{font-size:clamp(28px,4vw,43px);margin:0 0 20px}h3{font-size:18px;margin:0 0 9px}
+p,li{color:#c5d5e9;font-size:15px;line-height:1.8}.muted{color:var(--muted)}.blue{color:var(--cyan)}.rule{height:3px;width:86px;background:var(--blue);margin:22px 0}
+.hero{position:absolute;right:10%;top:28%;width:240px;height:240px;border:1px solid #238fff88;border-radius:50%;display:grid;place-items:center;font-size:85px;color:var(--cyan);box-shadow:0 0 40px #168cff22,inset 0 0 30px #168cff18}
+.hero:before{content:"";position:absolute;inset:18px;border:1px dashed #51d9ff88;border-radius:50%}
+.tag{display:inline-block;border:1px solid #277fc1;color:var(--cyan);padding:9px 14px;border-radius:4px;font-size:11px;letter-spacing:1.5px;width:max-content}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#10243c,#091525);border:1px solid #244565;border-radius:10px;padding:18px}.card p{font-size:14px;margin:5px 0 0}.num{font:700 26px 'Space Grotesk';color:var(--cyan);margin-bottom:8px}
+.formula{background:#0b213b;border:1px solid #168cff88;border-radius:10px;text-align:center;padding:20px;margin:14px 0;color:var(--cyan);font:600 clamp(25px,4vw,38px) 'Space Grotesk'}
+.note{padding:13px 16px;background:#10243a;border-left:3px solid var(--cyan);color:#c5d5e9;font-size:14px;line-height:1.8;margin-top:14px}
+.example{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}.example .num{min-width:32px}.example p{font-size:14px;margin:2px 0}
+button{font:600 13px 'Be Vietnam Pro';cursor:pointer;color:var(--white);background:#10243c;border:1px solid #2c6391;border-radius:6px;padding:11px 16px;transition:.2s}
+button:hover{border-color:var(--cyan);box-shadow:0 0 16px #168cff35;transform:translateY(-1px)}
+.primary{background:var(--blue);border-color:var(--blue)}.option{display:block;width:100%;text-align:left;margin:8px 0;background:#0d1e32;padding:12px 14px}
+.option.correct{border-color:var(--green);background:#10352f}.option.wrong{border-color:var(--red);background:#391b2a}.option:disabled{cursor:default;transform:none}
+.feedback{min-height:32px;color:var(--cyan);font-size:13px;font-weight:600;margin-top:8px}.small{font-size:12px;color:var(--muted)}
+.controls{position:absolute;z-index:5;bottom:20px;left:6%;right:6%;display:flex;align-items:center;justify-content:space-between}.counter{font:12px 'Space Grotesk';color:var(--muted)}
+.progress{position:absolute;bottom:0;left:0;height:3px;background:var(--cyan);width:0;z-index:6;transition:.3s}
+a{color:var(--cyan);overflow-wrap:anywhere}
+@media(max-width:700px){.deck{width:100vw;height:100vh;margin:0;border:0;border-radius:0}.slide{padding:75px 8% 95px}.hero{position:relative;top:auto;right:auto;width:120px;height:120px;font-size:44px;margin:20px 0}.grid{grid-template-columns:1fr;gap:9px}p,li{font-size:13px}.top{top:16px}.controls{bottom:13px}button{padding:10px 12px;font-size:11px}}
+</style>
+</head>
+<body>
+<main class="deck">
+<div class="top"><span>PHYSICS / GRADE 10</span><span class="live">INTERACTIVE CLASS</span></div>
+
+<section class="slide active">
+ <div class="kicker">CHAPTER III · DYNAMICS</div><h1>ĐỊNH LUẬT III<br><span class="blue">NEWTON</span></h1><div class="rule"></div>
+ <p class="muted">Mọi tương tác đều có hai chiều. Vì sao khi ta đẩy một vật, vật đó cũng tác dụng lực trở lại?</p>
+ <span class="tag">VẬT LÍ 10 · BÀI 16</span><div class="hero">↔</div>
+</section>
+
+<section class="slide" id="warm">
+ <div class="kicker">01 / WARM-UP GAME</div><h2>Khởi động: <span class="blue">Dự đoán hiện tượng</span></h2>
+ <p>Chọn đáp án đúng cho từng câu hỏi để khám phá chủ đề bài học.</p>
+ <div class="card"><div class="num" id="wCount">QUESTION 01 / 03</div><h3 id="wQuestion"></h3><div id="wOptions"></div><div class="feedback" id="wFeedback"></div><button class="primary" id="wNext" hidden onclick="nextWarm()">Câu tiếp theo →</button></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">02 / CONCEPT</div><h2>Lực tương tác giữa <span class="blue">hai vật</span></h2>
+ <p>Lực không tồn tại riêng lẻ. Các lực hút hoặc đẩy luôn xuất hiện thành từng cặp giữa hai vật.</p>
+ <div class="grid">
+  <div class="card"><div class="num">01</div><h3>Vật A tác dụng lên B</h3><p>Vật A tác dụng một lực lên vật B.</p></div>
+  <div class="card"><div class="num">02</div><h3>Vật B tác dụng lại A</h3><p>Vật B đồng thời tác dụng trở lại vật A một lực.</p></div>
+ </div>
+ <div class="note">Ví dụ trong SGK: nam châm hút thanh sắt; đồng thời thanh sắt cũng hút nam châm. Hai xe lăn đẩy nhau khi lò xo bị nén rồi được thả ra.</div>
+</section>
+
+<section class="slide">
+ <div class="kicker">03 / NEWTON'S THIRD LAW</div><h2>Phát biểu <span class="blue">định luật III Newton</span></h2>
+ <p>Trong mọi trường hợp, khi vật A tác dụng lên vật B một lực thì vật B cũng tác dụng trở lại vật A một lực. Hai lực này là hai lực trực đối.</p>
+ <div class="formula">\(\vec F_{AB}=-\vec F_{BA}\)</div>
+ <div class="grid">
+  <div class="card"><h3 class="blue">F⃗AB</h3><p>Lực do vật A tác dụng lên vật B.</p></div>
+  <div class="card"><h3 class="blue">F⃗BA</h3><p>Lực do vật B tác dụng lên vật A.</p></div>
+ </div>
+ <div class="note">Dấu “−” thể hiện hai vectơ lực ngược chiều; độ lớn của hai lực bằng nhau.</div>
+</section>
+
+<section class="slide">
+ <div class="kicker">04 / FORCE & REACTION</div><h2>Đặc điểm của <span class="blue">lực và phản lực</span></h2>
+ <div class="grid">
+  <div class="card"><div class="num">01</div><h3>Xuất hiện đồng thời</h3><p>Luôn xuất hiện và mất đi cùng lúc.</p></div>
+  <div class="card"><div class="num">02</div><h3>Cùng giá</h3><p>Cùng nằm trên một đường thẳng.</p></div>
+  <div class="card"><div class="num">03</div><h3>Cùng độ lớn</h3><p>Hai lực có độ lớn bằng nhau, ngược chiều.</p></div>
+  <div class="card"><div class="num">04</div><h3>Khác vật đặt lực</h3><p>Mỗi lực tác dụng lên một vật khác nhau.</p></div>
+ </div>
+ <div class="note"><b>Chú ý:</b> Lực và phản lực không phải là hai lực cân bằng vì chúng không cùng tác dụng lên một vật. Chúng là hai lực cùng loại.</div>
+</section>
+
+<section class="slide">
+ <div class="kicker">05 / REAL-LIFE EXAMPLES</div><h2>Ví dụ về lực và <span class="blue">phản lực</span></h2>
+ <div class="example"><div class="num">01</div><div><h3>Sách nằm trên bàn</h3><p>Bàn tác dụng lực đỡ lên sách; sách đồng thời ép xuống bàn. Đây là cặp lực – phản lực giữa sách và bàn.</p></div></div>
+ <div class="example"><div class="num">02</div><div><h3>Búa đóng đinh</h3><p>Búa tác dụng lực lên đinh; đinh tác dụng lực trở lại búa.</p></div></div>
+ <div class="example"><div class="num">03</div><div><h3>Đi bộ và bơi lội</h3><p>Chân đẩy mặt đất về sau, mặt đất đẩy người về trước. Người bơi đẩy nước về sau, nước đẩy người về trước.</p></div></div>
+ <div class="example"><div class="num">04</div><div><h3>Tên lửa chuyển động</h3><p>Tên lửa đẩy khí phụt về phía sau; khí tác dụng lực đẩy tên lửa về phía trước.</p></div></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">06 / APPLY YOUR KNOWLEDGE</div><h2>Bài tập <span class="blue">vận dụng</span></h2>
+ <div class="card"><div class="num">BÀI TẬP 01</div><h3>Quyển sách nằm yên trên mặt bàn. Hãy chỉ ra một cặp lực và phản lực giữa sách và bàn.</h3>
+ <button class="primary" onclick="reveal('sol1')">Hiện lời giải</button><div class="note" id="sol1" hidden>Bàn tác dụng lực đỡ lên sách; sách tác dụng lực ép xuống bàn. Hai lực này đặt lên hai vật khác nhau, cùng giá, ngược chiều và cùng độ lớn.</div></div>
+ <div class="card" style="margin-top:12px"><div class="num">BÀI TẬP 02</div><h3>Vì sao lực đỡ của bàn lên sách và trọng lực tác dụng lên sách không phải là cặp lực – phản lực?</h3>
+ <button class="primary" onclick="reveal('sol2')">Hiện lời giải</button><div class="note" id="sol2" hidden>Vì cả hai lực đều tác dụng lên cùng quyển sách. Khi sách đứng yên, chúng có thể là hai lực cân bằng. Phản lực của lực hấp dẫn Trái Đất tác dụng lên sách là lực hút của quyển sách tác dụng lên Trái Đất.</div></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">07 / KNOWLEDGE CHECK</div><h2>Tổng kết <span class="blue">nội dung</span></h2>
+ <div class="formula">\(\vec F_{AB}=-\vec F_{BA}\)</div>
+ <div class="card"><ul>
+  <li>Lực tương tác luôn xuất hiện thành từng cặp giữa hai vật.</li>
+  <li>Lực và phản lực cùng giá, ngược chiều, cùng độ lớn.</li>
+  <li>Hai lực xuất hiện và mất đi đồng thời.</li>
+  <li>Hai lực đặt lên hai vật khác nhau nên không phải hai lực cân bằng.</li>
+  <li>Lực và phản lực là hai lực cùng loại.</li>
+ </ul></div>
+</section>
+
+<section class="slide" id="game">
+ <div class="kicker">08 / FINAL CHALLENGE</div><h2>Thử thách <span class="blue">Newton</span></h2>
+ <p>Trả lời 4 câu hỏi để kiểm tra kiến thức vừa học.</p>
+ <div class="card"><div class="num" id="gCount">QUESTION 01 / 04</div><h3 id="gQuestion"></h3><div id="gOptions"></div><div class="feedback" id="gFeedback"></div><button class="primary" id="gNext" hidden onclick="nextGame()">Câu tiếp theo →</button><div id="gResult" class="blue"></div></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">09 / END OF PRESENTATION</div><h1>THANK<br><span class="blue">YOU.</span></h1><div class="rule"></div>
+ <h2>Cảm ơn thầy cô và các bạn đã lắng nghe!</h2>
+ <p class="muted">Hy vọng bài học giúp mọi người hiểu rõ hơn về sự tương tác giữa các vật trong tự nhiên.</p>
+ <div class="note"><b>TÀI LIỆU THAM KHẢO</b><br>• SGK Vật lí 10 – Kết nối tri thức với cuộc sống, Bài 16, trang 67–68.<br>• <a href="https://vietjack.com/vat-li-10-kn/ly-thuyet-bai-16-dinh-luat-3-newton.jsp" target="_blank">VietJack – Lý thuyết Định luật III Newton</a><br>• <a href="https://www.sachgiaokhoa.online/lop-10-13/ket-noi-tri-thuc-voi-cuoc-song-3/chuong-iii-dong-luc-hoc-3645/bai-16-dinh-luat-3-newton-13437.html" target="_blank">SGK Vật lí 10 – Bài 16, trang 67–68</a></div>
+ <span class="tag" style="margin-top:18px">PHYSICS 10 · NEWTON'S THIRD LAW</span>
+</section>
+
+<div class="controls"><button onclick="move(-1)">← Trước</button><span class="counter" id="counter">01 / 10</span><button class="primary" onclick="move(1)">Tiếp theo →</button></div>
+<div class="progress" id="progress"></div>
+</main>
+<script>
+let page=0;const slides=[...document.querySelectorAll('.slide')];
+function show(n){page=Math.max(0,Math.min(n,slides.length-1));slides.forEach((s,i)=>s.classList.toggle('active',i===page));document.getElementById('counter').textContent=String(page+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');document.getElementById('progress').style.width=((page+1)/slides.length*100)+'%'}
+function move(n){show(page+n)}document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+function reveal(id){document.getElementById(id).hidden=!document.getElementById(id).hidden}
+const warmQs=[
+ {q:'Khi tay đẩy vào tường, điều gì xảy ra?',a:['Tường cũng tác dụng lực lên tay','Chỉ có tay tác dụng lực','Không có lực nào tác dụng lên tay'],c:0,f:'Đúng! Tường tác dụng lực trở lại tay.'},
+ {q:'Hai lực kế móc vào nhau rồi kéo ngược chiều. Số chỉ của chúng thế nào?',a:['Luôn khác nhau','Bằng nhau','Một lực kế luôn chỉ số 0'],c:1,f:'Đúng! Hai lực kế có số chỉ bằng nhau khi tương tác.'},
+ {q:'Các lực hút hoặc đẩy giữa hai vật thường xuất hiện như thế nào?',a:['Từng lực riêng lẻ','Thành từng cặp','Chỉ khi vật chuyển động'],c:1,f:'Chính xác! Tương tác giữa hai vật xuất hiện thành từng cặp lực.'}
+];let wi=0;
+function renderWarm(){let q=warmQs[wi];document.getElementById('wCount').textContent='QUESTION 0'+(wi+1)+' / 03';document.getElementById('wQuestion').textContent=q.q;document.getElementById('wFeedback').textContent='';document.getElementById('wNext').hidden=true;let box=document.getElementById('wOptions');box.innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='option';b.textContent=a;b.onclick=()=>{[...box.children].forEach(x=>x.disabled=true);b.classList.add(i===q.c?'correct':'wrong');document.getElementById('wFeedback').textContent=i===q.c?q.f:'Chưa đúng, hãy thử lại ở câu tiếp theo nhé.';document.getElementById('wNext').hidden=false;document.getElementById('wNext').textContent=wi===2?'Hoàn thành khởi động':'Câu tiếp theo →'};box.appendChild(b)})}
+function nextWarm(){if(wi<2){wi++;renderWarm()}else{document.getElementById('wQuestion').textContent='Bạn đã hoàn thành phần khởi động!';document.getElementById('wOptions').innerHTML='';document.getElementById('wFeedback').textContent='Hãy chuyển sang phần kiến thức nhé.';document.getElementById('wNext').hidden=true}}
+renderWarm();
+const qs=[
+ {q:'Theo định luật III Newton, lực và phản lực có đặc điểm nào?',a:['Cùng chiều, cùng độ lớn','Cùng giá, ngược chiều, cùng độ lớn','Ngược chiều, khác độ lớn'],c:1,f:'Hai lực cùng giá, ngược chiều và cùng độ lớn.'},
+ {q:'Vì sao lực và phản lực không phải là hai lực cân bằng?',a:['Vì khác độ lớn','Vì đặt lên hai vật khác nhau','Vì không xuất hiện đồng thời'],c:1,f:'Hai lực cân bằng phải cùng tác dụng lên một vật.'},
+ {q:'Khi người bơi đẩy nước về phía sau, nước đẩy người theo hướng nào?',a:['Về phía trước','Về phía sau','Không có lực'],c:0,f:'Nước tác dụng lực đẩy người bơi về phía trước.'},
+ {q:'Cặp lực và phản lực có cùng bản chất hay không?',a:['Có, chúng cùng loại','Không, luôn khác loại','Chỉ đôi khi'],c:0,f:'Lực và phản lực là hai lực cùng loại.'}
+];let gi=0,score=0,done=false;
+function renderGame(){done=false;let q=qs[gi];document.getElementById('gCount').textContent='QUESTION 0'+(gi+1)+' / 04';document.getElementById('gQuestion').textContent=q.q;document.getElementById('gFeedback').textContent='';document.getElementById('gNext').hidden=true;document.getElementById('gResult').textContent='';let box=document.getElementById('gOptions');box.innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='option';b.textContent=a;b.onclick=()=>{if(done)return;done=true;[...box.children].forEach(x=>x.disabled=true);b.classList.add(i===q.c?'correct':'wrong');if(i===q.c)score++;document.getElementById('gFeedback').textContent=(i===q.c?'CHÍNH XÁC! ':'CHƯA ĐÚNG! ')+q.f;document.getElementById('gNext').hidden=false;document.getElementById('gNext').textContent=gi===3?'Xem kết quả':'Câu tiếp theo →'};box.appendChild(b)})}
+function nextGame(){if(gi<3){gi++;renderGame()}else{document.getElementById('gCount').textContent='CHALLENGE COMPLETED';document.getElementById('gQuestion').textContent='Bạn đã hoàn thành thử thách!';document.getElementById('gOptions').innerHTML='';document.getElementById('gFeedback').textContent='';document.getElementById('gResult').textContent='Kết quả: '+score+' / 4 câu đúng';let b=document.getElementById('gNext');b.textContent='Chơi lại';b.onclick=()=>{gi=0;score=0;b.onclick=nextGame;renderGame()}}}
+renderGame();show(0);
+</script>
+</body></html>
