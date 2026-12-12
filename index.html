@@ -34,6 +34,16 @@ button:hover{border-color:var(--cyan);box-shadow:0 0 16px #168cff35;transform:tr
 .progress{position:absolute;bottom:0;left:0;height:3px;background:var(--cyan);width:0;z-index:6;transition:.3s}
 a{color:var(--cyan);overflow-wrap:anywhere}
 @media(max-width:700px){.deck{width:100vw;height:100vh;margin:0;border:0;border-radius:0}.slide{padding:75px 8% 95px}.hero{position:relative;top:auto;right:auto;width:120px;height:120px;font-size:44px;margin:20px 0}.grid{grid-template-columns:1fr;gap:9px}p,li{font-size:13px}.top{top:16px}.controls{bottom:13px}button{padding:10px 12px;font-size:11px}}
+
+.diagram{width:100%;max-width:650px;margin:14px auto 18px;padding:12px;border:1px solid #244565;border-radius:12px;background:linear-gradient(145deg,#0c2036,#071321);display:block}
+.diagram svg{display:block;width:100%;height:auto;max-height:210px}
+.diagram text{font-family:'Be Vietnam Pro',sans-serif;fill:#d8eaff;font-size:14px}
+.diagram .cyan{fill:#51d9ff}.diagram .bluefill{fill:#168cff}.diagram .stroke{stroke:#51d9ff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.diagram .object{fill:#153b5d;stroke:#51d9ff;stroke-width:2}
+.diagram .arrow{stroke:#51d9ff;stroke-width:3;fill:none;marker-end:url(#arr)}
+.diagram .arrow2{stroke:#168cff;stroke-width:3;fill:none;marker-end:url(#arr2)}
+@media(max-width:700px){.diagram{margin:10px auto;padding:8px}.diagram text{font-size:12px}}
+
 </style>
 
 
@@ -57,6 +67,7 @@ a{color:var(--cyan);overflow-wrap:anywhere}
 <section class="slide">
  <div class="kicker">02 / CONCEPT</div><h2>Lực tương tác giữa <span class="blue">hai vật</span></h2>
  <p>Lực không tồn tại riêng lẻ. Các lực hút hoặc đẩy luôn xuất hiện thành từng cặp giữa hai vật.</p>
+ <div class="diagram" role="img" aria-label="Sơ đồ hai vật A và B tác dụng lực lên nhau, hai lực cùng phương ngược chiều"><svg viewBox="0 0 620 190" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#51d9ff"/></marker><marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#168cff"/></marker></defs><rect class="object" x="90" y="68" width="125" height="58" rx="10"/><rect class="object" x="405" y="68" width="125" height="58" rx="10"/><text x="152" y="103" text-anchor="middle">Vật A</text><text x="467" y="103" text-anchor="middle">Vật B</text><path class="arrow" d="M405 54H235"/><path class="arrow2" d="M215 142H385"/><text class="cyan" x="320" y="39" text-anchor="middle">F₍AB₎</text><text class="cyan" x="300" y="170" text-anchor="middle">F₍BA₎</text><text x="310" y="103" text-anchor="middle">Tương tác</text></svg><div class="small" style="text-align:center">Hai lực cùng phương, ngược chiều, cùng độ lớn và tác dụng lên hai vật khác nhau.</div></div>
  <div class="grid">
   <div class="card"><div class="num">01</div><h3>Vật A tác dụng lên B</h3><p>Vật A tác dụng một lực lên vật B.</p></div>
   <div class="card"><div class="num">02</div><h3>Vật B tác dụng lại A</h3><p>Vật B đồng thời tác dụng trở lại vật A một lực.</p></div>
@@ -67,6 +78,7 @@ a{color:var(--cyan);overflow-wrap:anywhere}
 <section class="slide">
  <div class="kicker">03 / NEWTON'S THIRD LAW</div><h2>Phát biểu <span class="blue">định luật III Newton</span></h2>
  <p>Trong mọi trường hợp, khi vật A tác dụng lên vật B một lực thì vật B cũng tác dụng trở lại vật A một lực. Hai lực này là hai lực trực đối.</p>
+ <div class="diagram" role="img" aria-label="Người đẩy tường, tường tác dụng lực ngược lại lên người"><svg viewBox="0 0 620 220" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#51d9ff"/></marker><marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#168cff"/></marker></defs><rect x="470" y="24" width="34" height="170" rx="4" fill="#234563" stroke="#51d9ff" stroke-width="2"/><path d="M90 65Q115 40 140 65L155 105L145 145M115 82L170 100L215 100M135 145L110 190M145 145L185 190" class="stroke"/><circle cx="120" cy="45" r="19" fill="#51d9ff"/><path class="arrow" d="M235 88H430"/><path class="arrow2" d="M430 132H235"/><text x="330" y="70" text-anchor="middle" class="cyan">Lực người đẩy tường</text><text x="330" y="158" text-anchor="middle">Lực tường đẩy lại người</text><text x="488" y="212" text-anchor="middle">Tường</text></svg></div>
  <div class="formula">F<sub>AB</sub> = −F<sub>BA</sub></div>
  <div class="grid">
   <div class="card"><h3 class="blue">Lực A → B</h3><p>Lực do vật A tác dụng lên vật B.</p></div>
@@ -91,7 +103,9 @@ a{color:var(--cyan);overflow-wrap:anywhere}
  <div class="example"><div class="num">01</div><div><h3>Sách nằm trên bàn</h3><p>Bàn tác dụng lực đỡ lên sách; sách đồng thời ép xuống bàn. Đây là cặp lực – phản lực giữa sách và bàn.</p></div></div>
  <div class="example"><div class="num">02</div><div><h3>Búa đóng đinh</h3><p>Búa tác dụng lực lên đinh; đinh tác dụng lực trở lại búa.</p></div></div>
  <div class="example"><div class="num">03</div><div><h3>Đi bộ và bơi lội</h3><p>Chân đẩy mặt đất về sau, mặt đất đẩy người về trước. Người bơi đẩy nước về sau, nước đẩy người về trước.</p></div></div>
+ <div class="diagram" role="img" aria-label="Người bơi đẩy nước về sau, nước đẩy người về trước"><svg viewBox="0 0 620 190" xmlns="http://www.w3.org/2000/svg"><path d="M35 140Q75 125 115 140T195 140T275 140T355 140T435 140T515 140T595 140" class="stroke"/><circle cx="300" cy="68" r="18" fill="#51d9ff"/><path d="M285 90L245 112L205 96M245 112L280 132L320 112" class="stroke"/><path d="M350 78H520" class="arrow"/><path d="M250 78H90" class="arrow2"/><text x="430" y="56" text-anchor="middle" class="cyan">Người bơi tiến lên</text><text x="165" y="56" text-anchor="middle">Nước bị đẩy về sau</text></svg></div>
  <div class="example"><div class="num">04</div><div><h3>Tên lửa chuyển động</h3><p>Tên lửa đẩy khí phụt về phía sau; khí tác dụng lực đẩy tên lửa về phía trước.</p></div></div>
+ <div class="diagram" role="img" aria-label="Tên lửa phụt khí về phía sau và chuyển động về phía trước"><svg viewBox="0 0 620 190" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#51d9ff"/></marker><marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#168cff"/></marker></defs><path d="M280 50Q330 95 280 140L210 120V70Z" class="object"/><path d="M210 70L175 45V145L210 120" fill="#168cff" stroke="#51d9ff" stroke-width="2"/><path d="M280 95H520" class="arrow"/><path d="M205 95H65" class="arrow2"/><text x="400" y="72" text-anchor="middle" class="cyan">Tên lửa tiến về trước</text><text x="130" y="165" text-anchor="middle">Khí phụt về sau</text></svg></div>
 </section>
 
 <section class="slide">
